@@ -11,6 +11,7 @@ import { ContactModule } from './contact/contact.module'
 import { SubscriptionsModule } from './subscriptions/subscriptions.module'
 import { AdminModule } from './admin/admin.module'
 import { HealthModule } from './health/health.module'
+import { TeacherModule } from './teacher/teacher.module'
 
 @Module({
   imports: [
@@ -38,6 +39,7 @@ import { HealthModule } from './health/health.module'
     ContactModule,
     SubscriptionsModule,
     AdminModule,
+    TeacherModule,
     HealthModule,
   ],
   providers: [
