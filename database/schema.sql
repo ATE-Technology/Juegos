@@ -115,6 +115,30 @@ CREATE TABLE IF NOT EXISTS contact_messages (
   created_at TIMESTAMPTZ DEFAULT now()
 );
 
+-- ── DASHBOARDS PERSONALIZADOS (BUSINESS DASHBOARDS) ───────────
+CREATE TABLE IF NOT EXISTS custom_dashboards (
+  id          UUID PRIMARY KEY DEFAULT gen_random_uuid(),
+  title       VARCHAR(150) NOT NULL,
+  description TEXT,
+  category    VARCHAR(50) DEFAULT 'general',
+  widgets     JSONB NOT NULL DEFAULT '[]'::jsonb,
+  filters     JSONB DEFAULT '{}'::jsonb,
+  is_default  BOOLEAN DEFAULT false,
+  created_by  UUID REFERENCES users(id) ON DELETE SET NULL,
+  created_at  TIMESTAMPTZ DEFAULT now(),
+  updated_at  TIMESTAMPTZ DEFAULT now()
+);
+
+-- ── ASIGNACIÓN DOCENTE - ALUMNOS ──────────────────────────────
+CREATE TABLE IF NOT EXISTS teacher_students (
+  id          UUID PRIMARY KEY DEFAULT gen_random_uuid(),
+  teacher_id  UUID NOT NULL REFERENCES users(id) ON DELETE CASCADE,
+  student_id  UUID NOT NULL REFERENCES users(id) ON DELETE CASCADE,
+  group_name  VARCHAR(100) DEFAULT 'General',
+  created_at  TIMESTAMPTZ DEFAULT now(),
+  UNIQUE(teacher_id, student_id)
+);
+
 -- ── ÍNDICES ───────────────────────────────────────────────────
 CREATE INDEX IF NOT EXISTS idx_games_slug       ON games(slug);
 CREATE INDEX IF NOT EXISTS idx_games_active     ON games(is_active);
@@ -123,6 +147,8 @@ CREATE INDEX IF NOT EXISTS idx_articles_slug    ON articles(slug);
 CREATE INDEX IF NOT EXISTS idx_articles_pub     ON articles(is_published, published_at DESC);
 CREATE INDEX IF NOT EXISTS idx_subs_user_status ON subscriptions(user_id, status);
 CREATE INDEX IF NOT EXISTS idx_users_email      ON users(email);
+CREATE INDEX IF NOT EXISTS idx_teacher_students_teacher ON teacher_students(teacher_id);
+CREATE INDEX IF NOT EXISTS idx_teacher_students_student ON teacher_students(student_id);
 
 -- ── DATOS INICIALES (ADMIN) ───────────────────────────────────
 -- IMPORTANTE: cambia el password_hash por el hash real generado con Argon2
@@ -154,3 +180,4 @@ ON CONFLICT (slug) DO NOTHING;
 -- (se agregarán desde el panel de administración)
 
 SELECT 'Schema creado exitosamente' AS resultado;
+

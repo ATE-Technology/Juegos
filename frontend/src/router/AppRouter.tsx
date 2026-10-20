@@ -14,6 +14,7 @@ const Videos = lazy(() => import('../pages/Videos/Videos'))
 const Articles = lazy(() => import('../pages/Articles/Articles'))
 const ArticleDetail = lazy(() => import('../pages/Articles/ArticleDetail'))
 const TeacherProfile = lazy(() => import('../pages/TeacherProfile/TeacherProfile'))
+const TeacherReports = lazy(() => import('../pages/TeacherProfile/TeacherReports'))
 const Contact = lazy(() => import('../pages/Contact/Contact'))
 const Pricing = lazy(() => import('../pages/Pricing/Pricing'))
 const Privacy = lazy(() => import('../pages/Legal/Privacy'))
@@ -53,6 +54,7 @@ export default function AppRouter() {
           <Route path="/articulos" element={<Articles />} />
           <Route path="/articulos/:slug" element={<ArticleDetail />} />
           <Route path="/docente" element={<TeacherProfile />} />
+          <Route path="/docente/reportes" element={<TeacherReports />} />
           <Route path="/contacto" element={<Contact />} />
           <Route path="/precios" element={<Pricing />} />
           <Route path="/privacidad" element={<Privacy />} />

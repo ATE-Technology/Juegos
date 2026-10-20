@@ -142,6 +142,18 @@ export default function Navbar() {
                         <User className="w-4 h-4" />
                         Mi cuenta
                       </Link>
+                      {(user.profileType === 'teacher' || user.role === 'admin') && (
+                        <Link
+                          to="/docente/reportes"
+                          className="flex items-center gap-3 px-4 py-2.5 text-sm font-display font-semibold
+                                     text-dark hover:bg-primary-50 hover:text-primary transition-colors"
+                          role="menuitem"
+                          onClick={() => setUserMenuOpen(false)}
+                        >
+                          <BookOpen className="w-4 h-4 text-secondary" />
+                          Reportes de alumnos
+                        </Link>
+                      )}
                       {user.role === 'admin' && (
                         <Link
                           to="/admin"
@@ -301,6 +313,21 @@ export default function Navbar() {
                       <User className="w-4 h-4" />
                       Mi cuenta
                     </NavLink>
+                    {(user.profileType === 'teacher' || user.role === 'admin') && (
+                      <NavLink
+                        to="/docente/reportes"
+                        onClick={() => setIsOpen(false)}
+                        className={({ isActive }) =>
+                          cn(
+                            'flex items-center gap-3 px-4 py-3.5 rounded-2xl mb-1 font-display font-semibold transition-all',
+                            isActive ? 'bg-primary text-white' : 'text-dark hover:bg-primary-50 hover:text-primary'
+                          )
+                        }
+                      >
+                        <BookOpen className="w-4 h-4" />
+                        Reportes de alumnos
+                      </NavLink>
+                    )}
                     {user.role === 'admin' && (
                       <NavLink
                         to="/admin"

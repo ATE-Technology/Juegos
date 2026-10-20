@@ -60,6 +60,24 @@ export default function Account() {
             </div>
           </div>
 
+          {/* Panel Pedagógico para Docente */}
+          {(user.profileType === 'teacher' || user.role === 'admin') && (
+            <div className="bg-gradient-to-r from-purple-50 to-primary-50 rounded-3xl p-6 border border-purple-100 flex items-center justify-between flex-wrap gap-4 shadow-card">
+              <div className="flex items-center gap-3.5">
+                <div className="w-12 h-12 rounded-2xl bg-purple-600 text-white flex items-center justify-center text-xl font-bold flex-shrink-0 shadow-sm">
+                  📊
+                </div>
+                <div>
+                  <h3 className="font-display font-black text-dark text-base">Reportes de Utilización de Alumnos</h3>
+                  <p className="text-gray-600 text-xs">Consulta el progreso, horas dedicadas y puntajes de tus estudiantes.</p>
+                </div>
+              </div>
+              <Link to="/docente/reportes" className="btn-primary text-xs py-2.5 px-4 shadow-sm whitespace-nowrap">
+                Ver Reportes
+              </Link>
+            </div>
+          )}
+
           {/* Suscripción */}
           <div className="bg-white rounded-3xl shadow-card p-8">
             <h2 className="text-xl font-display font-black text-dark mb-5 flex items-center gap-2">

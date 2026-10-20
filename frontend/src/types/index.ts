@@ -124,3 +124,139 @@ export interface ApiError {
   statusCode: number
   errors?: Record<string, string[]>
 }
+
+// ── Creación Manual de Usuarios (Admin) ───────────────────────
+
+export interface CreateUserData {
+  fullName: string
+  email: string
+  password: string
+  role: UserRole
+  profileType?: ProfileType
+  teacherId?: string
+  groupName?: string
+}
+
+// ── Dashboards Personalizados de Negocio ───────────────────────
+
+export interface DashboardWidget {
+  id: string
+  title: string
+  type: 'stat' | 'bar' | 'pie' | 'line' | 'table' | 'kpi_group'
+  width: '1/4' | '1/3' | '1/2' | '2/3' | 'full'
+  metricKey: string
+  chartType?: 'bar' | 'line' | 'doughnut' | 'progress'
+  description?: string
+}
+
+export interface DashboardFilters {
+  period?: '7d' | '30d' | '90d' | 'year' | 'all'
+  role?: string
+  category?: string
+}
+
+export interface CustomDashboard {
+  id: string
+  title: string
+  description?: string
+  category: string
+  widgets: DashboardWidget[]
+  filters: DashboardFilters
+  isDefault: boolean
+  createdAt: string
+  updatedAt: string
+}
+
+export interface BusinessMetrics {
+  users: {
+    total: number
+    free: number
+    premium: number
+    admin: number
+    students: number
+    teachers: number
+    parents: number
+    conversionRate: number
+  }
+  finance: {
+    activeSubscriptions: number
+    activeMonthly: number
+    activeAnnual: number
+    pendingSubscriptions: number
+    estimatedMRR: number
+  }
+  games: {
+    total: number
+    active: number
+    totalPlays: number
+    totalPlayHours: number
+    averageScore: number
+    topGames: Array<{
+      title: string
+      category: string
+      plays: number
+      totalScore: number
+      playTime: number
+    }>
+    categories: Array<{
+      category: string
+      plays: number
+      hours: number
+      gamesCount: number
+    }>
+  }
+}
+
+// ── Reportes para Perfil Docente ──────────────────────────────
+
+export interface StudentGameDetail {
+  gameId: string
+  gameTitle: string
+  category: string
+  score: number
+  levelReached: number
+  playTimeMinutes: number
+  lastPlayedAt: string
+}
+
+export interface StudentUsageReport {
+  studentId: string
+  fullName: string
+  email: string
+  avatarUrl?: string
+  groupName: string
+  totalGamesPlayed: number
+  totalPlayTimeMinutes: number
+  totalPlayTimeHours: number
+  averageScore: number
+  highestScore: number
+  highestLevel: number
+  lastActive: string | null
+  status: 'Excelente' | 'Buen Ritmo' | 'Requiere Refuerzo' | 'Sin Actividad'
+  games: StudentGameDetail[]
+}
+
+export interface CategorySummary {
+  category: string
+  totalPlayMinutes: number
+  averageScore: number
+  gamesCount: number
+}
+
+export interface TeacherUsageResponse {
+  summary: {
+    totalStudents: number
+    totalHours: number
+    averageScore: number
+    activeGamesCount: number
+    statusCounts: {
+      excelente: number
+      buenRitmo: number
+      requiereRefuerzo: number
+      sinActividad: number
+    }
+  }
+  categoryBreakdown: CategorySummary[]
+  students: StudentUsageReport[]
+}
+
