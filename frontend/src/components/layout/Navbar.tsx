@@ -1,14 +1,15 @@
 import { useState, useEffect } from 'react'
-import { Link, NavLink, useNavigate } from 'react-router-dom'
+import { Link, NavLink, useLocation, useNavigate } from 'react-router-dom'
 import { motion, AnimatePresence } from 'framer-motion'
 import {
-  Menu, X, Gamepad2, User, LogOut, LayoutDashboard,
+  Menu, X, Home, Gamepad2, User, LogOut, LayoutDashboard,
   ChevronDown, Star, BookOpen, Video, Newspaper, Phone, DollarSign
 } from 'lucide-react'
 import { useAuth } from '../../hooks/useAuth'
 import { cn } from '../../utils/cn'
 
 const navLinks = [
+  { to: '/', label: 'Home', icon: <Home className="w-4 h-4" /> },
   { to: '/juegos', label: 'Juegos', icon: <Gamepad2 className="w-4 h-4" /> },
   { to: '/videos', label: 'Videos', icon: <Video className="w-4 h-4" /> },
   { to: '/articulos', label: 'Artículos', icon: <Newspaper className="w-4 h-4" /> },
@@ -22,6 +23,7 @@ export default function Navbar() {
   const [isScrolled, setIsScrolled] = useState(false)
   const [userMenuOpen, setUserMenuOpen] = useState(false)
   const { user, logout, isAuthenticated } = useAuth()
+  const location = useLocation()
   const navigate = useNavigate()
 
   useEffect(() => {
@@ -30,11 +32,10 @@ export default function Navbar() {
     return () => window.removeEventListener('scroll', handleScroll)
   }, [])
 
-  // Cerrar menú al cambiar de ruta
   useEffect(() => {
     setIsOpen(false)
     setUserMenuOpen(false)
-  }, [])
+  }, [location.pathname])
 
   const handleLogout = async () => {
     await logout()
@@ -77,6 +78,7 @@ export default function Navbar() {
               <NavLink
                 key={link.to}
                 to={link.to}
+                end={link.to === '/'}
                 className={({ isActive }) =>
                   cn(
                     'flex items-center gap-1.5 px-3 py-2 rounded-xl text-sm font-display font-semibold transition-all duration-200',
@@ -205,30 +207,24 @@ export default function Navbar() {
       </header>
 
       {/* Menú móvil — slide in lateral */}
-      <AnimatePresence>
-        {isOpen && (
-          <>
-            {/* Backdrop */}
-            <motion.div
-              initial={{ opacity: 0 }}
-              animate={{ opacity: 1 }}
-              exit={{ opacity: 0 }}
-              onClick={() => setIsOpen(false)}
-              className="fixed inset-0 bg-black/40 z-40 lg:hidden"
-              aria-hidden="true"
-            />
-
-            {/* Panel lateral */}
-            <motion.nav
-              id="mobile-menu"
-              initial={{ x: '100%' }}
-              animate={{ x: 0 }}
-              exit={{ x: '100%' }}
-              transition={{ type: 'spring', stiffness: 350, damping: 35 }}
-              className="fixed top-0 right-0 bottom-0 w-72 bg-white z-50 shadow-2xl 
-                         flex flex-col lg:hidden"
-              aria-label="Menú de navegación móvil"
-            >
+      {isOpen && (
+        <>
+          <motion.div
+            initial={{ opacity: 0 }}
+            animate={{ opacity: 1 }}
+            onClick={() => setIsOpen(false)}
+            className="fixed inset-0 bg-black/40 z-40 lg:hidden"
+            aria-hidden="true"
+          />
+          <motion.nav
+            id="mobile-menu"
+            initial={{ x: '100%' }}
+            animate={{ x: 0 }}
+            transition={{ type: 'spring', stiffness: 350, damping: 35 }}
+            className="fixed top-0 right-0 bottom-0 w-72 bg-white z-50 shadow-2xl
+                       flex flex-col lg:hidden"
+            aria-label="Menú de navegación móvil"
+          >
               {/* Header del panel */}
               <div className="flex items-center justify-between p-5 border-b border-gray-100">
                 <Link
@@ -281,6 +277,7 @@ export default function Navbar() {
                   >
                     <NavLink
                       to={link.to}
+                      end={link.to === '/'}
                       onClick={() => setIsOpen(false)}
                       className={({ isActive }) =>
                         cn(
@@ -378,10 +375,9 @@ export default function Navbar() {
                   </>
                 )}
               </div>
-            </motion.nav>
-          </>
-        )}
-      </AnimatePresence>
+          </motion.nav>
+        </>
+      )}
     </>
   )
 }

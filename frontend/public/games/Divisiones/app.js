@@ -333,8 +333,26 @@
   const charPreviewCanvas = document.getElementById('char-preview-canvas');
   const previewCtx = charPreviewCanvas ? charPreviewCanvas.getContext('2d') : null;
 
+  const CHARACTERS = {
+    maya: {
+      id: 'maya',
+      name: 'Exploradora Maya',
+      role: 'Guía de la Selva Matemática',
+      src: 'character_maya.png'
+    },
+    leo: {
+      id: 'leo',
+      name: 'Explorador Leo',
+      role: 'Aventurero de las Matemáticas',
+      src: 'character_leo.png'
+    }
+  };
+
+  let selectedCharId = localStorage.getItem('selva_selected_char') || 'maya';
+  if (!CHARACTERS[selectedCharId]) selectedCharId = 'maya';
+
   const sprite = new Image();
-  sprite.src = 'explorer_walk.png';
+  sprite.src = CHARACTERS[selectedCharId].src;
 
   const TOTAL_FRAMES = 6;
   let frame = 0;
@@ -343,6 +361,43 @@
   sprite.onload = () => {
     spriteLoaded = true;
   };
+
+  function updateCharacterUI() {
+    const charData = CHARACTERS[selectedCharId];
+    const nameEl = document.getElementById('char-name-display');
+    const roleEl = document.getElementById('char-role-display');
+    if (nameEl) nameEl.textContent = charData.name;
+    if (roleEl) roleEl.textContent = charData.role;
+
+    document.querySelectorAll('.char-pill-btn').forEach(btn => {
+      if (btn.getAttribute('data-char') === selectedCharId) {
+        btn.classList.add('active');
+      } else {
+        btn.classList.remove('active');
+      }
+    });
+  }
+
+  function selectCharacter(charId) {
+    if (!CHARACTERS[charId]) return;
+    selectedCharId = charId;
+    localStorage.setItem('selva_selected_char', charId);
+    spriteLoaded = false;
+    const newSprite = new Image();
+    newSprite.onload = () => {
+      sprite.src = newSprite.src;
+      spriteLoaded = true;
+    };
+    newSprite.src = CHARACTERS[charId].src;
+    updateCharacterUI();
+  }
+  window.selectGameCharacter = selectCharacter;
+
+  const btnLeo = document.getElementById('btn-char-leo');
+  const btnMaya = document.getElementById('btn-char-maya');
+  if (btnLeo) btnLeo.addEventListener('click', () => selectCharacter('leo'));
+  if (btnMaya) btnMaya.addEventListener('click', () => selectCharacter('maya'));
+  updateCharacterUI();
 
   // Temporizador para el ciclo de fotogramas de la exploradora
   setInterval(() => {
@@ -444,10 +499,10 @@
         // Sombra de contacto en el suelo
         c.fillStyle = 'rgba(0, 0, 0, 0.35)';
         c.beginPath();
-        c.ellipse(0, 24, 20, 6, 0, 0, Math.PI * 2);
+        c.ellipse(0, 32, 26, 8, 0, 0, Math.PI * 2);
         c.fill();
 
-        // Recorte exacto por frame (1024 / 6)
+        // Recorte exacto por frame (1024 / 6 o 1536 / 6)
         const singleFrameWidth = sprite.naturalWidth / TOTAL_FRAMES;
         const singleFrameHeight = sprite.naturalHeight;
         const currentFrameIndex = frame % TOTAL_FRAMES;
@@ -457,9 +512,9 @@
         const sw = singleFrameWidth;
         const sh = singleFrameHeight;
 
-        // Proporción original
+        // Proporción original agrandada para que destaque en el juego
         const aspectRatio = sw / sh;
-        const renderHeight = 138;
+        const renderHeight = 185; // Aumentado para mejor visibilidad
         const renderWidth = renderHeight * aspectRatio;
 
         c.drawImage(
@@ -469,7 +524,7 @@
           sw,
           sh,
           -renderWidth / 2,
-          -renderHeight + 24,
+          -renderHeight + 32,
           renderWidth,
           renderHeight
         );
@@ -1616,7 +1671,7 @@
   // Previsualización animada en la intro
   function renderCharPreview() {
     if (!previewCtx) return;
-    previewCtx.clearRect(0, 0, 120, 120);
+    previewCtx.clearRect(0, 0, 140, 140);
 
     if (spriteLoaded && sprite.naturalWidth > 0 && sprite.naturalHeight > 0) {
       const singleFrameWidth = sprite.naturalWidth / TOTAL_FRAMES;
@@ -1625,7 +1680,7 @@
       const sw = singleFrameWidth;
       const sh = singleFrameHeight;
       const aspectRatio = sw / sh;
-      const pHeight = 105;
+      const pHeight = 126; // Aumentado en la vista previa
       const pWidth = pHeight * aspectRatio;
 
       previewCtx.drawImage(
@@ -1634,15 +1689,15 @@
         0,
         sw,
         sh,
-        (120 - pWidth) / 2,
-        (120 - pHeight) / 2,
+        (140 - pWidth) / 2,
+        (140 - pHeight) / 2,
         pWidth,
         pHeight
       );
     } else {
       const dummy = new Player();
-      dummy.x = 60;
-      dummy.y = 80;
+      dummy.x = 70;
+      dummy.y = 95;
       dummy.draw(previewCtx);
     }
 

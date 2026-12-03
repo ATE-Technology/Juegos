@@ -1,6 +1,6 @@
 import { useState } from 'react'
 import { motion } from 'framer-motion'
-import { BookOpen, Award, Heart, Mail, BarChart3, Sparkles } from 'lucide-react'
+import { BookOpen, Award, Heart, Mail, BarChart3 } from 'lucide-react'
 import { Link, useSearchParams } from 'react-router-dom'
 import { useAuth } from '../../hooks/useAuth'
 import TeacherReports from './TeacherReports'

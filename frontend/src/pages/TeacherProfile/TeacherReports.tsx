@@ -11,19 +11,15 @@ import {
   ChevronRight,
   Sparkles,
   BookOpen,
-  Calendar,
   AlertTriangle,
   CheckCircle2,
-  TrendingUp,
   BarChart2,
-  Filter,
   X,
 } from 'lucide-react'
 import { useQuery, useMutation, useQueryClient } from '@tanstack/react-query'
 import api from '../../services/api'
 import LoadingSpinner from '../../components/common/LoadingSpinner'
 import Modal from '../../components/common/Modal'
-import { useAuth } from '../../hooks/useAuth'
 import type { TeacherUsageResponse, StudentUsageReport } from '../../types'
 
 interface AvailableStudent {
@@ -36,7 +32,6 @@ interface AvailableStudent {
 
 export default function TeacherReports() {
   const queryClient = useQueryClient()
-  const { user } = useAuth()
 
   const [searchTerm, setSearchTerm] = useState('')
   const [selectedGroup, setSelectedGroup] = useState<string>('all')

@@ -1,0 +1,731 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Portal de Juegos Educativos - Vanilla JS</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@400;600;700&family=Outfit:wght@400;600;800&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --primary: #10b981;
+      --primary-dark: #065f46;
+      --gold: #f59e0b;
+      --bg: #091a13;
+      --card-bg: rgba(255, 255, 255, 0.97);
+      --text: #1f2937;
+      --cat-mat: #2563eb;
+      --cat-esp: #ea580c;
+      --cat-ing: #7c3aed;
+      --cat-ini: #0d9488;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: 'Outfit', sans-serif;
+      background: radial-gradient(circle at top, #14462e 0%, #081710 100%);
+      color: #fff;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      padding: 2.5rem 1.5rem;
+    }
+
+    /* ── HEADER ─────────────────────────────────────────────────── */
+    header {
+      text-align: center;
+      max-width: 800px;
+      margin-bottom: 2rem;
+    }
+
+    .badge-hub {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      background: rgba(16, 185, 129, 0.2);
+      border: 1px solid rgba(52, 211, 153, 0.4);
+      color: #6ee7b7;
+      padding: 0.4rem 1.1rem;
+      border-radius: 999px;
+      font-size: 0.85rem;
+      font-weight: 700;
+      letter-spacing: 0.5px;
+      margin-bottom: 0.8rem;
+    }
+
+    h1 {
+      font-family: 'Fredoka', cursive;
+      font-size: 2.9rem;
+      color: #fef08a;
+      text-shadow: 0 4px 20px rgba(0,0,0,0.6);
+      margin-bottom: 0.5rem;
+      line-height: 1.15;
+    }
+
+    p.subtitle {
+      font-size: 1.15rem;
+      color: #d1fae5;
+      line-height: 1.5;
+    }
+
+    .characters-banner {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 1.2rem;
+      background: rgba(255, 255, 255, 0.08);
+      border: 1.5px solid rgba(255, 255, 255, 0.15);
+      padding: 0.6rem 1.4rem;
+      border-radius: 999px;
+      margin-top: 1rem;
+      backdrop-filter: blur(8px);
+    }
+
+    .char-badge {
+      display: flex;
+      align-items: center;
+      gap: 0.4rem;
+      font-weight: 600;
+      color: #fef9c3;
+      font-size: 0.95rem;
+    }
+
+    /* ── BARRA DE BÚSQUEDA Y FILTROS ────────────────────────────── */
+    .controls-container {
+      width: 100%;
+      max-width: 1100px;
+      margin-bottom: 2.2rem;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 1.2rem;
+    }
+
+    .search-box-wrapper {
+      width: 100%;
+      max-width: 520px;
+      position: relative;
+    }
+
+    .search-input {
+      width: 100%;
+      background: rgba(255, 255, 255, 0.12);
+      border: 2px solid rgba(255, 255, 255, 0.2);
+      border-radius: 999px;
+      padding: 0.85rem 1.4rem 0.85rem 3rem;
+      color: #fff;
+      font-family: inherit;
+      font-size: 1rem;
+      outline: none;
+      transition: all 0.2s ease;
+      backdrop-filter: blur(8px);
+    }
+
+    .search-input::placeholder {
+      color: rgba(255, 255, 255, 0.55);
+    }
+
+    .search-input:focus {
+      background: rgba(255, 255, 255, 0.2);
+      border-color: #34d399;
+      box-shadow: 0 0 20px rgba(52, 211, 153, 0.35);
+    }
+
+    .search-icon {
+      position: absolute;
+      left: 1.1rem;
+      top: 50%;
+      transform: translateY(-50%);
+      font-size: 1.15rem;
+      pointer-events: none;
+      opacity: 0.7;
+    }
+
+    .categories-bar {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 0.6rem;
+    }
+
+    .cat-btn {
+      background: rgba(255, 255, 255, 0.08);
+      border: 1.5px solid rgba(255, 255, 255, 0.2);
+      color: #e5e7eb;
+      padding: 0.55rem 1.2rem;
+      border-radius: 999px;
+      font-family: inherit;
+      font-weight: 700;
+      font-size: 0.92rem;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      transition: all 0.2s cubic-bezier(0.4, 0, 0.2, 1);
+    }
+
+    .cat-btn:hover {
+      background: rgba(255, 255, 255, 0.18);
+      border-color: rgba(255, 255, 255, 0.4);
+      transform: translateY(-2px);
+    }
+
+    .cat-btn.active {
+      color: #064e3b;
+      background: #fcd34d;
+      border-color: #fef08a;
+      box-shadow: 0 4px 18px rgba(245, 158, 11, 0.5);
+      transform: scale(1.05);
+    }
+
+    .cat-count {
+      background: rgba(0,0,0,0.25);
+      color: #fff;
+      font-size: 0.72rem;
+      padding: 0.15rem 0.5rem;
+      border-radius: 999px;
+      font-weight: 800;
+    }
+
+    .cat-btn.active .cat-count {
+      background: #064e3b;
+      color: #fcd34d;
+    }
+
+    /* ── GRID DE JUEGOS ─────────────────────────────────────────── */
+    .grid-games {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+      gap: 1.8rem;
+      width: 100%;
+      max-width: 1100px;
+      margin-bottom: 3rem;
+    }
+
+    .game-card {
+      background: var(--card-bg);
+      color: var(--text);
+      border-radius: 22px;
+      padding: 1.8rem;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      box-shadow: 0 16px 35px rgba(0,0,0,0.3);
+      border: 3px solid transparent;
+      transition: all 0.25s cubic-bezier(0.4, 0, 0.2, 1);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .game-card:hover {
+      transform: translateY(-7px);
+      box-shadow: 0 22px 48px rgba(0,0,0,0.4);
+    }
+
+    .game-card.cat-matematicas:hover { border-color: var(--cat-mat); }
+    .game-card.cat-espanol:hover     { border-color: var(--cat-esp); }
+    .game-card.cat-ingles:hover      { border-color: var(--cat-ing); }
+    .game-card.cat-inicial:hover     { border-color: var(--cat-ini); }
+
+    .card-top-badges {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 0.9rem;
+    }
+
+    .card-category-tag {
+      font-size: 0.76rem;
+      font-weight: 800;
+      text-transform: uppercase;
+      padding: 0.3rem 0.75rem;
+      border-radius: 999px;
+      letter-spacing: 0.5px;
+    }
+
+    .tag-matematicas { background: #dbeafe; color: #1e40af; }
+    .tag-espanol     { background: #ffedd5; color: #c2410c; }
+    .tag-ingles      { background: #f3e8ff; color: #6b21a8; }
+    .tag-inicial     { background: #ccfbf1; color: #0f766e; }
+
+    .card-level-badge {
+      font-size: 0.75rem;
+      font-weight: 700;
+      color: #6b7280;
+      background: #f3f4f6;
+      padding: 0.25rem 0.6rem;
+      border-radius: 8px;
+    }
+
+    .card-icon {
+      font-size: 3rem;
+      margin-bottom: 0.6rem;
+      display: inline-block;
+    }
+
+    .card-title {
+      font-family: 'Fredoka', cursive;
+      font-size: 1.65rem;
+      color: #111827;
+      margin-bottom: 0.5rem;
+      line-height: 1.25;
+    }
+
+    .card-desc {
+      font-size: 0.95rem;
+      color: #4b5563;
+      line-height: 1.5;
+      margin-bottom: 1.2rem;
+    }
+
+    .char-support {
+      font-size: 0.82rem;
+      font-weight: 700;
+      margin-bottom: 1.3rem;
+      padding: 0.45rem 0.8rem;
+      border-radius: 10px;
+      display: flex;
+      align-items: center;
+      gap: 0.4rem;
+    }
+
+    .char-support.ready {
+      background: #ecfdf5;
+      color: #047857;
+    }
+
+    .char-support.concept {
+      background: #fefce8;
+      color: #a16207;
+    }
+
+    .btn-play {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.5rem;
+      background: linear-gradient(135deg, #10b981 0%, #059669 100%);
+      color: #fff;
+      text-decoration: none;
+      font-weight: 700;
+      font-size: 1.05rem;
+      padding: 0.85rem 1.4rem;
+      border-radius: 14px;
+      box-shadow: 0 4px 14px rgba(16, 185, 129, 0.35);
+      transition: all 0.2s ease;
+    }
+
+    .btn-play:hover {
+      background: linear-gradient(135deg, #059669 0%, #047857 100%);
+      box-shadow: 0 6px 20px rgba(16, 185, 129, 0.45);
+      transform: scale(1.02);
+    }
+
+    .btn-play.btn-soon {
+      background: #e5e7eb;
+      color: #6b7280;
+      box-shadow: none;
+      cursor: default;
+      pointer-events: none;
+    }
+
+    .no-results-msg {
+      grid-column: 1 / -1;
+      text-align: center;
+      padding: 3rem 1rem;
+      background: rgba(255,255,255,0.06);
+      border-radius: 20px;
+      color: #d1fae5;
+      font-size: 1.2rem;
+    }
+
+    /* ── FOOTER / RETORNO A REACT ───────────────────────────────── */
+    .links-footer-container {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 1rem;
+      margin-bottom: 2rem;
+    }
+
+    .link-portal-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.6rem;
+      background: rgba(255,255,255,0.1);
+      border: 1.5px solid rgba(255,255,255,0.25);
+      color: #fef08a;
+      padding: 0.75rem 1.6rem;
+      border-radius: 999px;
+      text-decoration: none;
+      font-weight: 700;
+      font-size: 0.95rem;
+      transition: all 0.2s ease;
+    }
+
+    .link-portal-btn:hover {
+      background: rgba(255,255,255,0.2);
+      border-color: #fef08a;
+      transform: translateY(-2px);
+    }
+
+    footer {
+      font-size: 0.9rem;
+      color: rgba(255, 255, 255, 0.6);
+      text-align: center;
+    }
+
+    footer code {
+      background: rgba(255, 255, 255, 0.1);
+      padding: 0.2rem 0.5rem;
+      border-radius: 6px;
+      color: #fef08a;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- ── HEADER ── -->
+  <header>
+    <div class="badge-hub">🌿 PORTAL DE JUEGOS EDUCATIVOS · VANILLA JS</div>
+    <h1>Aprende y Explora</h1>
+    <p class="subtitle">Explora los juegos interactivos organizados por categorías pedagógicas.</p>
+
+    <div class="characters-banner">
+      <span class="char-badge">👦 <strong>Explorador Leo</strong></span>
+      <span>•</span>
+      <span class="char-badge">👧 <strong>Exploradora Maya</strong></span>
+      <span>•</span>
+      <span style="font-size: 0.85rem; color: #a7f3d0;">✨ ¡Ambos disponibles en la selva!</span>
+    </div>
+  </header>
+
+  <!-- ── BÚSQUEDA Y CATEGORÍAS ── -->
+  <section class="controls-container">
+    <!-- Barra de búsqueda rápida -->
+    <div class="search-box-wrapper">
+      <span class="search-icon">🔍</span>
+      <input 
+        type="search" 
+        id="search-games" 
+        class="search-input" 
+        placeholder="Buscar juego por nombre o descripción..."
+        autocomplete="off"
+      >
+    </div>
+
+    <!-- Pestañas de categorías solicitadas: Español, Inglés, Aprendizaje Inicial, Matemáticas -->
+    <nav class="categories-bar" aria-label="Filtrar por categoría">
+      <button type="button" class="cat-btn active" data-filter="all">
+        <span>🌟 Todos los Juegos</span>
+        <span class="cat-count" id="count-all">12</span>
+      </button>
+      <button type="button" class="cat-btn" data-filter="matematicas">
+        <span>🔢 Matemáticas</span>
+        <span class="cat-count">3</span>
+      </button>
+      <button type="button" class="cat-btn" data-filter="espanol">
+        <span>📚 Español</span>
+        <span class="cat-count">3</span>
+      </button>
+      <button type="button" class="cat-btn" data-filter="ingles">
+        <span>🇬🇧 Inglés</span>
+        <span class="cat-count">3</span>
+      </button>
+      <button type="button" class="cat-btn" data-filter="inicial">
+        <span>🎨 Aprendizaje Inicial</span>
+        <span class="cat-count">3</span>
+      </button>
+    </nav>
+  </section>
+
+  <!-- ── GRID DE JUEGOS ── -->
+  <main class="grid-games" id="games-grid">
+
+    <!-- ═════════════════════════════════════════════════════════════ -->
+    <!-- CATEGORÍA 1: MATEMÁTICAS (JUEGOS 100% OPERATIVOS EN VANILLA) -->
+    <!-- ═════════════════════════════════════════════════════════════ -->
+
+    <!-- JUEGO MAT 1: DIVISIONES -->
+    <article class="game-card cat-matematicas" data-category="matematicas">
+      <div>
+        <div class="card-top-badges">
+          <span class="card-category-tag tag-matematicas">Matemáticas</span>
+          <span class="card-level-badge">Nivel: Primaria</span>
+        </div>
+        <div class="card-icon">➗</div>
+        <h2 class="card-title">Aventura de Divisiones</h2>
+        <p class="card-desc">Recorre la selva ancestral, salta plataformas, supera obstáculos físicos y resuelve divisiones en cinco tableros progresivos.</p>
+        <div class="char-support ready">✨ Personajes: Leo 👦 y Maya 👧 (Grande)</div>
+      </div>
+      <a class="btn-play" href="frontend/public/games/Divisiones/index.html">
+        <span>▶</span> Jugar Divisiones
+      </a>
+    </article>
+
+    <!-- JUEGO MAT 2: MATEMÁTICAS DIVERTIDAS / NÚMEROS PRIMOS -->
+    <article class="game-card cat-matematicas" data-category="matematicas">
+      <div>
+        <div class="card-top-badges">
+          <span class="card-category-tag tag-matematicas">Matemáticas</span>
+          <span class="card-level-badge">Nivel: Primaria</span>
+        </div>
+        <div class="card-icon">🔢</div>
+        <h2 class="card-title">Matemáticas Divertidas</h2>
+        <p class="card-desc">Explora la selva ancestral, recolecta orbes mágicos y aprende sobre números primos, secuencias y descomposición factorial.</p>
+        <div class="char-support ready">✨ Personajes: Leo 👦 y Maya 👧 (Grande)</div>
+      </div>
+      <a class="btn-play" href="frontend/public/games/numeros-primos/index.html">
+        <span>▶</span> Jugar Matemáticas
+      </a>
+    </article>
+
+    <!-- JUEGO MAT 3: MULTIPLICACIONES EN LA SELVA -->
+    <article class="game-card cat-matematicas" data-category="matematicas">
+      <div>
+        <div class="card-top-badges">
+          <span class="card-category-tag tag-matematicas">Matemáticas</span>
+          <span class="card-level-badge">Nivel: Primaria</span>
+        </div>
+        <div class="card-icon">✖️</div>
+        <h2 class="card-title">Multiplicaciones en la Selva</h2>
+        <p class="card-desc">Supera lianas, cascadas y desafíos multiplicativos en cinco tableros temáticos dominando las tablas del 2 al 12.</p>
+        <div class="char-support ready">✨ Personajes: Leo 👦 y Maya 👧 (Grande)</div>
+      </div>
+      <a class="btn-play" href="frontend/public/games/multiplicaciones-selva/index.html">
+        <span>▶</span> Jugar Multiplicaciones
+      </a>
+    </article>
+
+    <!-- ═════════════════════════════════════════════════════════════ -->
+    <!-- CATEGORÍA 2: ESPAÑOL / LENGUAJE                             -->
+    <!-- ═════════════════════════════════════════════════════════════ -->
+
+    <article class="game-card cat-espanol" data-category="espanol">
+      <div>
+        <div class="card-top-badges">
+          <span class="card-category-tag tag-espanol">Español</span>
+          <span class="card-level-badge">Nivel: Primaria</span>
+        </div>
+        <div class="card-icon">📖</div>
+        <h2 class="card-title">Lectura Aventurera</h2>
+        <p class="card-desc">Descifra jeroglíficos en la selva, completa palabras perdidas y desarrolla comprensión lectora con retos de pistas secretas.</p>
+        <div class="char-support ready">✨ Personajes: Leo 👦 y Maya 👧</div>
+      </div>
+      <a class="btn-play" href="frontend/public/games/Divisiones/index.html" title="Demo basada en el motor de exploración">
+        <span>▶</span> Probar Aventura de Letras
+      </a>
+    </article>
+
+    <article class="game-card cat-espanol" data-category="espanol">
+      <div>
+        <div class="card-top-badges">
+          <span class="card-category-tag tag-espanol">Español</span>
+          <span class="card-level-badge">Nivel: Primaria</span>
+        </div>
+        <div class="card-icon">🏹</div>
+        <h2 class="card-title">Cazador de Sílabas y Acentos</h2>
+        <p class="card-desc">Aprende a separar sílabas y clasificar palabras agudas, graves y esdrújulas saltando sobre las rocas correctas.</p>
+        <div class="char-support concept">🌿 Próxima expedición pedagógica</div>
+      </div>
+      <span class="btn-play btn-soon"><span>⏳</span> En Desarrollo</span>
+    </article>
+
+    <article class="game-card cat-espanol" data-category="espanol">
+      <div>
+        <div class="card-top-badges">
+          <span class="card-category-tag tag-espanol">Español</span>
+          <span class="card-level-badge">Nivel: Primaria</span>
+        </div>
+        <div class="card-icon">✍️</div>
+        <h2 class="card-title">Ortografía Mágica</h2>
+        <p class="card-desc">Supera desafíos de B vs V, C vs S y Z, y signos de puntuación guiando a tu explorador por puentes colgantes.</p>
+        <div class="char-support concept">🌿 Próxima expedición pedagógica</div>
+      </div>
+      <span class="btn-play btn-soon"><span>⏳</span> En Desarrollo</span>
+    </article>
+
+    <!-- ═════════════════════════════════════════════════════════════ -->
+    <!-- CATEGORÍA 3: INGLÉS (ENGLISH ADVENTURE)                    -->
+    <!-- ═════════════════════════════════════════════════════════════ -->
+
+    <article class="game-card cat-ingles" data-category="ingles">
+      <div>
+        <div class="card-top-badges">
+          <span class="card-category-tag tag-ingles">Inglés</span>
+          <span class="card-level-badge">Nivel: Primaria</span>
+        </div>
+        <div class="card-icon">🦁</div>
+        <h2 class="card-title">Safari Vocabulary Quest</h2>
+        <p class="card-desc">Aprende animales, objetos, colores y números en inglés con pronunciación nativa y recompensas mientras exploras la selva.</p>
+        <div class="char-support ready">✨ Personajes: Leo 👦 y Maya 👧</div>
+      </div>
+      <a class="btn-play" href="frontend/public/games/numeros-primos/index.html" title="Demo basada en el motor de exploración">
+        <span>▶</span> Probar Safari Quest
+      </a>
+    </article>
+
+    <article class="game-card cat-ingles" data-category="ingles">
+      <div>
+        <div class="card-top-badges">
+          <span class="card-category-tag tag-ingles">Inglés</span>
+          <span class="card-level-badge">Nivel: Primaria</span>
+        </div>
+        <div class="card-icon">🔤</div>
+        <h2 class="card-title">Word Match Jungle</h2>
+        <p class="card-desc">Empareja palabras en inglés con sus imágenes correspondientes en un divertido desafío contra el reloj.</p>
+        <div class="char-support concept">🌿 Próxima expedición pedagógica</div>
+      </div>
+      <span class="btn-play btn-soon"><span>⏳</span> En Desarrollo</span>
+    </article>
+
+    <article class="game-card cat-ingles" data-category="ingles">
+      <div>
+        <div class="card-top-badges">
+          <span class="card-category-tag tag-ingles">Inglés</span>
+          <span class="card-level-badge">Nivel: Primaria</span>
+        </div>
+        <div class="card-icon">⚡</div>
+        <h2 class="card-title">Action Verbs Adventure</h2>
+        <p class="card-desc">Run, jump, climb! Reconoce verbos de acción en inglés en tiempo real completando misiones activas.</p>
+        <div class="char-support concept">🌿 Próxima expedición pedagógica</div>
+      </div>
+      <span class="btn-play btn-soon"><span>⏳</span> En Desarrollo</span>
+    </article>
+
+    <!-- ═════════════════════════════════════════════════════════════ -->
+    <!-- CATEGORÍA 4: APRENDIZAJE INICIAL (PREESCOLAR / PRIMERA INFANCIA) -->
+    <!-- ═════════════════════════════════════════════════════════════ -->
+
+    <article class="game-card cat-inicial" data-category="inicial">
+      <div>
+        <div class="card-top-badges">
+          <span class="card-category-tag tag-inicial">Aprendizaje Inicial</span>
+          <span class="card-level-badge">Nivel: Preescolar</span>
+        </div>
+        <div class="card-icon">🚂</div>
+        <h2 class="card-title">El Tren de las Formas y Colores</h2>
+        <p class="card-desc">Carga los vagones del tren con círculos, cuadrados, triángulos y estrellas identificando los colores primarios.</p>
+        <div class="char-support ready">✨ Personajes: Leo 👦 y Maya 👧</div>
+      </div>
+      <a class="btn-play" href="frontend/public/games/multiplicaciones-selva/index.html" title="Demo basada en el motor de exploración">
+        <span>▶</span> Probar Formas & Colores
+      </a>
+    </article>
+
+    <article class="game-card cat-inicial" data-category="inicial">
+      <div>
+        <div class="card-top-badges">
+          <span class="card-category-tag tag-inicial">Aprendizaje Inicial</span>
+          <span class="card-level-badge">Nivel: Preescolar</span>
+        </div>
+        <div class="card-icon">🍎</div>
+        <h2 class="card-title">Conteo Mágico del 1 al 10</h2>
+        <p class="card-desc">Recolecta frutas y cuenta animalitos en la selva para desarrollar el sentido numérico inicial de forma divertida.</p>
+        <div class="char-support concept">🌿 Primeros pasos matemáticos</div>
+      </div>
+      <span class="btn-play btn-soon"><span>⏳</span> En Desarrollo</span>
+    </article>
+
+    <article class="game-card cat-inicial" data-category="inicial">
+      <div>
+        <div class="card-top-badges">
+          <span class="card-category-tag tag-inicial">Aprendizaje Inicial</span>
+          <span class="card-level-badge">Nivel: Preescolar</span>
+        </div>
+        <div class="card-icon">🦋</div>
+        <h2 class="card-title">Trazos y Letras Divertidas</h2>
+        <p class="card-desc">Aprende las vocales (A, E, I, O, U) y realiza los primeros trazos motrices guiando a coloridas mariposas por la selva.</p>
+        <div class="char-support concept">🌿 Estimulación motriz y grafismo</div>
+      </div>
+      <span class="btn-play btn-soon"><span>⏳</span> En Desarrollo</span>
+    </article>
+
+  </main>
+
+  <!-- ── ENLACES ADICIONALES ── -->
+  <div class="links-footer-container">
+    <a class="link-portal-btn" href="frontend/dist/index.html">
+      <span>🌐</span> Ir a la Aplicación Web Completa (React)
+    </a>
+  </div>
+
+  <!-- ── FOOTER ── -->
+  <footer>
+    <p>Servidor local activo en Laragon: <code>c:\laragon\www\juegos</code></p>
+  </footer>
+
+  <!-- ── LÓGICA DE FILTRADO INTERACTIVO (VANILLA JS PURO) ── -->
+  <script>
+    (function () {
+      const catButtons = document.querySelectorAll('.cat-btn');
+      const gameCards = document.querySelectorAll('.game-card');
+      const searchInput = document.getElementById('search-games');
+      const gamesGrid = document.getElementById('games-grid');
+
+      let currentCategory = 'all';
+      let currentQuery = '';
+
+      function filterGames() {
+        let visibleCount = 0;
+
+        gameCards.forEach(card => {
+          const cardCat = card.getAttribute('data-category');
+          const title = card.querySelector('.card-title').textContent.toLowerCase();
+          const desc = card.querySelector('.card-desc').textContent.toLowerCase();
+
+          const matchesCat = (currentCategory === 'all' || cardCat === currentCategory);
+          const matchesSearch = (!currentQuery || title.includes(currentQuery) || desc.includes(currentQuery));
+
+          if (matchesCat && matchesSearch) {
+            card.style.display = 'flex';
+            visibleCount++;
+          } else {
+            card.style.display = 'none';
+          }
+        });
+
+        // Mensaje si no hay resultados
+        let noResults = document.getElementById('no-results-alert');
+        if (visibleCount === 0) {
+          if (!noResults) {
+            noResults = document.createElement('div');
+            noResults.id = 'no-results-alert';
+            noResults.className = 'no-results-msg';
+            noResults.innerHTML = '🔍 No se encontraron juegos que coincidan con tu búsqueda en esta categoría.';
+            gamesGrid.appendChild(noResults);
+          }
+        } else if (noResults) {
+          noResults.remove();
+        }
+      }
+
+      // Eventos de botones de categoría
+      catButtons.forEach(btn => {
+        btn.addEventListener('click', () => {
+          catButtons.forEach(b => b.classList.remove('active'));
+          btn.classList.add('active');
+          currentCategory = btn.getAttribute('data-filter');
+          filterGames();
+        });
+      });
+
+      // Evento de búsqueda en tiempo real
+      if (searchInput) {
+        searchInput.addEventListener('input', (e) => {
+          currentQuery = e.target.value.trim().toLowerCase();
+          filterGames();
+        });
+      }
+    })();
+  </script>
+
+</body>
+</html>

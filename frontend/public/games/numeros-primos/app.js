@@ -350,20 +350,68 @@
     });
   }
 
-  // --- SPRITE SHEET INTEGRATION (explorer_walk.png) ---
+  // --- SPRITE SHEET INTEGRATION (Leo / Maya) ---
+  const CHARACTERS = {
+    leo: {
+      id: 'leo',
+      name: 'Explorador Leo',
+      src: 'character_leo.png'
+    },
+    maya: {
+      id: 'maya',
+      name: 'Exploradora Maya',
+      src: 'character_maya.png'
+    }
+  };
+
+  let selectedCharId = localStorage.getItem('selva_selected_char') || 'leo';
+  if (!CHARACTERS[selectedCharId]) selectedCharId = 'leo';
+
   const sprite = new Image();
-  sprite.src = 'explorer_walk.png';
+  sprite.src = CHARACTERS[selectedCharId].src;
 
-  const FRAME_WIDTH = 256;
-  const FRAME_HEIGHT = 256;
   const TOTAL_FRAMES = 6;
-
   let frame = 0;
   let spriteLoaded = false;
 
   sprite.onload = () => {
     spriteLoaded = true;
   };
+
+  function updateCharacterUI() {
+    const charData = CHARACTERS[selectedCharId];
+    const nameEl = document.getElementById('char-name-display');
+    if (nameEl) nameEl.textContent = charData.name;
+
+    document.querySelectorAll('.char-pill-btn').forEach(btn => {
+      if (btn.getAttribute('data-char') === selectedCharId) {
+        btn.classList.add('active');
+      } else {
+        btn.classList.remove('active');
+      }
+    });
+  }
+
+  function selectCharacter(charId) {
+    if (!CHARACTERS[charId]) return;
+    selectedCharId = charId;
+    localStorage.setItem('selva_selected_char', charId);
+    spriteLoaded = false;
+    const newSprite = new Image();
+    newSprite.onload = () => {
+      sprite.src = newSprite.src;
+      spriteLoaded = true;
+    };
+    newSprite.src = CHARACTERS[charId].src;
+    updateCharacterUI();
+  }
+  window.selectGameCharacter = selectCharacter;
+
+  const btnLeo = document.getElementById('btn-char-leo');
+  const btnMaya = document.getElementById('btn-char-maya');
+  if (btnLeo) btnLeo.addEventListener('click', () => selectCharacter('leo'));
+  if (btnMaya) btnMaya.addEventListener('click', () => selectCharacter('maya'));
+  updateCharacterUI();
 
   // Update animation frame index at 10 FPS (100ms interval) while character moves
   setInterval(() => {
@@ -450,21 +498,24 @@
         // Ground Shadow
         c.fillStyle = 'rgba(0,0,0,0.3)';
         c.beginPath();
-        c.ellipse(0, 24, 18, 6, 0, 0, Math.PI * 2);
+        c.ellipse(0, 32, 26, 8, 0, 0, Math.PI * 2);
         c.fill();
 
-        // Render 256x256 frame from explorer_walk.png
-        const renderSize = 135; // Scaled character size for smooth rendering in world
+        // Render dynamic frame from sprite
+        const fWidth = sprite.naturalWidth / TOTAL_FRAMES;
+        const fHeight = sprite.naturalHeight;
+        const renderHeight = 185; // Aumentado para mayor visibilidad
+        const renderWidth = renderHeight * (fWidth / fHeight);
         c.drawImage(
           sprite,
-          frame * FRAME_WIDTH,
+          frame * fWidth,
           0,
-          FRAME_WIDTH,
-          FRAME_HEIGHT,
-          -renderSize / 2,
-          -renderSize + 22,
-          renderSize,
-          renderSize
+          fWidth,
+          fHeight,
+          -renderWidth / 2,
+          -renderHeight + 32,
+          renderWidth,
+          renderHeight
         );
       } else {
         const legOffset = Math.sin(this.walkTimer) * 9;
@@ -1133,27 +1184,31 @@
   let previewAnimTimer = 0;
   function renderCharPreview() {
     if (!previewCtx) return;
-    previewCtx.clearRect(0, 0, 120, 120);
+    previewCtx.clearRect(0, 0, 140, 140);
 
-    if (spriteLoaded) {
+    if (spriteLoaded && sprite.naturalWidth > 0 && sprite.naturalHeight > 0) {
+      const fWidth = sprite.naturalWidth / TOTAL_FRAMES;
+      const fHeight = sprite.naturalHeight;
+      const pHeight = 126;
+      const pWidth = pHeight * (fWidth / fHeight);
       previewCtx.drawImage(
         sprite,
-        frame * FRAME_WIDTH,
+        frame * fWidth,
         0,
-        FRAME_WIDTH,
-        FRAME_HEIGHT,
-        10,
-        10,
-        100,
-        100
+        fWidth,
+        fHeight,
+        (140 - pWidth) / 2,
+        (140 - pHeight) / 2,
+        pWidth,
+        pHeight
       );
     } else {
       previewAnimTimer += 0.05;
       const hoverY = Math.sin(previewAnimTimer) * 4;
 
       const dummyPlayer = new Player();
-      dummyPlayer.x = 60;
-      dummyPlayer.y = 80 + hoverY;
+      dummyPlayer.x = 70;
+      dummyPlayer.y = 95 + hoverY;
       dummyPlayer.draw(previewCtx);
     }
 

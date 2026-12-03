@@ -1,3 +1,4 @@
+import 'dotenv/config'
 import { Module } from '@nestjs/common'
 import { TypeOrmModule } from '@nestjs/typeorm'
 import { ThrottlerModule, ThrottlerGuard } from '@nestjs/throttler'
@@ -19,7 +20,11 @@ import { TeacherModule } from './teacher/teacher.module'
     TypeOrmModule.forRoot({
       type: 'postgres',
       url: process.env.DATABASE_URL,
-      ssl: process.env.NODE_ENV === 'production' ? { rejectUnauthorized: false } : false,
+      ssl:
+        process.env.NODE_ENV === 'production' ||
+        process.env.DATABASE_URL?.includes('supabase')
+          ? { rejectUnauthorized: false }
+          : false,
       autoLoadEntities: true,
       synchronize: process.env.NODE_ENV !== 'production', // Solo en dev
       logging: process.env.NODE_ENV === 'development',

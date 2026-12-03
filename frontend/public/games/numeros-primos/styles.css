@@ -356,6 +356,49 @@ canvas#game-canvas {
   margin: 0.5rem 0;
 }
 
+.char-selector-label {
+  font-size: 0.78rem;
+  color: #f7d070;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+}
+
+.char-selector-pills {
+  display: flex;
+  gap: 0.5rem;
+  margin-bottom: 0.2rem;
+}
+
+.char-pill-btn {
+  background: rgba(14, 38, 25, 0.85);
+  border: 1.5px solid rgba(255, 255, 255, 0.25);
+  color: #fff;
+  padding: 0.3rem 0.75rem;
+  border-radius: 999px;
+  font-size: 0.85rem;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  gap: 0.35rem;
+  transition: all 0.2s ease;
+  font-family: inherit;
+}
+
+.char-pill-btn:hover {
+  background: rgba(52, 211, 153, 0.25);
+  border-color: #f7d070;
+  transform: translateY(-1px);
+}
+
+.char-pill-btn.active {
+  background: #f7d070;
+  color: #064e3b;
+  font-weight: 800;
+  border-color: #fff;
+  box-shadow: 0 0 12px rgba(247, 208, 112, 0.6);
+}
+
 .char-avatar-box {
   width: 100px;
   height: 100px;

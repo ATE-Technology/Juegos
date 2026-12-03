@@ -146,7 +146,6 @@ export default function ManageUsers() {
   }
 
   const roleLabels: Record<UserRole, string> = { free: '🆓 Free', premium: '⭐ Premium', admin: '🛡️ Admin' }
-  const roleColors: Record<UserRole, string> = { free: 'text-gray-500', premium: 'text-accent', admin: 'text-primary' }
 
   return (
     <div className="p-6 md:p-8 space-y-6">

@@ -1,11 +1,9 @@
 import { useState } from 'react'
-import { motion, AnimatePresence } from 'framer-motion'
+import { motion } from 'framer-motion'
 import {
-  Users,
   Gamepad2,
   Star,
   TrendingUp,
-  PlusCircle,
   BarChart3,
   PieChart,
   LayoutGrid,
@@ -16,11 +14,8 @@ import {
   Sparkles,
   Printer,
   Trash2,
-  CheckCircle,
   FileText,
   Layers,
-  ChevronRight,
-  BookOpen,
 } from 'lucide-react'
 import { useQuery, useMutation, useQueryClient } from '@tanstack/react-query'
 import api from '../../services/api'

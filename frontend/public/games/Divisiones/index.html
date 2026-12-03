@@ -8,7 +8,54 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@400;600;700&family=Outfit:wght@400;600;800&family=Press+Start+2P&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="styles.css?v=divisiones_v1">
+  <link rel="stylesheet" href="styles.css?v=divisiones_v3">
+  <style>
+    .char-selector-label {
+      font-size: 0.85rem;
+      color: #fcd34d !important;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+      margin-bottom: 0.2rem;
+    }
+    .char-selector-pills {
+      display: flex;
+      gap: 0.75rem;
+      margin-bottom: 0.5rem;
+    }
+    .char-pill-btn {
+      background: rgba(6, 78, 59, 0.9) !important;
+      border: 2px solid rgba(255, 255, 255, 0.3) !important;
+      color: #fff !important;
+      padding: 0.45rem 1.1rem !important;
+      border-radius: 999px !important;
+      font-size: 0.95rem !important;
+      font-weight: 600 !important;
+      cursor: pointer !important;
+      display: inline-flex !important;
+      align-items: center !important;
+      gap: 0.45rem !important;
+      transition: all 0.2s ease !important;
+      box-shadow: 0 4px 10px rgba(0,0,0,0.3) !important;
+    }
+    .char-pill-btn:hover {
+      background: #047857 !important;
+      border-color: #fcd34d !important;
+      transform: translateY(-2px) !important;
+    }
+    .char-pill-btn.active {
+      background: #f59e0b !important;
+      color: #064e3b !important;
+      font-weight: 800 !important;
+      border-color: #ffffff !important;
+      box-shadow: 0 0 16px rgba(245, 158, 11, 0.7) !important;
+      transform: scale(1.05) !important;
+    }
+    .char-halo {
+      width: 130px !important;
+      height: 130px !important;
+    }
+  </style>
 </head>
 <body tabindex="0">
 
@@ -108,14 +155,23 @@
             <h1 class="main-title">Aventura de Divisiones</h1>
             <p class="title-subtitle">¡Explora la selva, supera obstáculos y domina las divisiones ancestrales!</p>
 
-            <!-- Previsualización animada del personaje -->
+            <!-- Previsualización animada del personaje con selector -->
             <div class="title-character-box">
+              <div class="char-selector-label">Elige tu personaje:</div>
+              <div class="char-selector-pills">
+                <button type="button" id="btn-char-leo" class="char-pill-btn" data-char="leo" title="Jugar con Leo" onclick="window.selectGameCharacter && window.selectGameCharacter('leo')">
+                  <span>👦</span> Leo
+                </button>
+                <button type="button" id="btn-char-maya" class="char-pill-btn active" data-char="maya" title="Jugar con Maya" onclick="window.selectGameCharacter && window.selectGameCharacter('maya')">
+                  <span>👧</span> Maya
+                </button>
+              </div>
               <div class="char-halo">
-                <canvas id="char-preview-canvas" width="120" height="120"></canvas>
+                <canvas id="char-preview-canvas" width="140" height="140"></canvas>
               </div>
               <div class="char-details">
-                <span class="char-name">Exploradora Maya</span>
-                <span class="char-role">Guía de la Selva Matemática</span>
+                <span class="char-name" id="char-name-display">Exploradora Maya</span>
+                <span class="char-role" id="char-role-display">Guía de la Selva Matemática</span>
               </div>
             </div>
 
@@ -294,6 +350,6 @@
 
   </div>
 
-  <script src="app.js?v=divisiones_v1"></script>
+  <script src="app.js?v=divisiones_v3"></script>
 </body>
 </html>
