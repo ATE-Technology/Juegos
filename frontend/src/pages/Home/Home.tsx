@@ -29,10 +29,10 @@ export default function Home() {
   })
 
   return (
-    <div>
+    <div className="overflow-x-hidden">
       {/* ── HERO SECTION ──────────────────────────────────────────── */}
       <section
-        className="bg-gradient-hero min-h-[90vh] flex items-center relative overflow-hidden"
+        className="bg-gradient-hero min-h-[calc(100svh-4rem)] flex items-center relative overflow-hidden"
         aria-label="Bienvenida"
       >
         {/* Emojis flotantes decorativos */}
@@ -56,7 +56,7 @@ export default function Home() {
         <div className="absolute -top-20 -right-20 w-96 h-96 bg-primary/20 rounded-full blur-3xl" aria-hidden="true" />
         <div className="absolute -bottom-20 -left-20 w-80 h-80 bg-secondary/20 rounded-full blur-3xl" aria-hidden="true" />
 
-        <div className="container-main relative z-10 py-20">
+        <div className="container-main relative z-10 py-12 sm:py-20">
           <div className="max-w-3xl">
             <motion.div
               initial={{ opacity: 0, y: -20 }}
@@ -72,7 +72,7 @@ export default function Home() {
             <motion.h1
               {...fadeInUp}
               transition={{ duration: 0.5, delay: 0.1 }}
-              className="text-5xl md:text-7xl font-display font-black text-white leading-tight mb-6"
+              className="text-4xl sm:text-5xl md:text-7xl font-display font-black text-white leading-tight mb-4 sm:mb-6"
             >
               Juegos que hacen{' '}
               <span className="text-transparent bg-clip-text bg-gradient-to-r from-warning to-secondary">
@@ -83,7 +83,7 @@ export default function Home() {
             <motion.p
               {...fadeInUp}
               transition={{ duration: 0.5, delay: 0.2 }}
-              className="text-white/80 text-xl leading-relaxed mb-8 max-w-2xl"
+              className="text-white/80 text-base sm:text-xl leading-relaxed mb-6 sm:mb-8 max-w-2xl"
             >
               Juegos educativos interactivos diseñados por docentes especializados.
               Demos gratuitas para todos y versiones completas para seguir aprendiendo.
@@ -92,14 +92,14 @@ export default function Home() {
             <motion.div
               {...fadeInUp}
               transition={{ duration: 0.5, delay: 0.3 }}
-              className="flex flex-wrap gap-4"
+              className="flex flex-wrap gap-3 sm:gap-4"
             >
-              <Link to="/juegos" className="btn-primary text-lg px-8 py-4">
+              <Link to="/juegos" className="btn-primary text-base sm:text-lg px-6 sm:px-8 py-3 sm:py-4">
                 <Gamepad2 className="w-5 h-5" />
                 Explorar juegos
                 <ArrowRight className="w-5 h-5" />
               </Link>
-              <Link to="/precios" className="btn-outline text-lg px-8 py-4 border-white text-white hover:bg-white hover:text-dark">
+              <Link to="/precios" className="btn-outline text-base sm:text-lg px-6 sm:px-8 py-3 sm:py-4 border-white text-white hover:bg-white hover:text-dark">
                 <Star className="w-5 h-5" />
                 Ver planes
               </Link>
@@ -109,7 +109,7 @@ export default function Home() {
             <motion.div
               {...fadeInUp}
               transition={{ duration: 0.5, delay: 0.4 }}
-              className="flex flex-wrap gap-8 mt-12"
+              className="flex flex-wrap gap-6 sm:gap-8 mt-8 sm:mt-12"
             >
               {[
                 { value: '10+', label: 'Juegos disponibles' },
